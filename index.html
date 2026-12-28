@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Yotchan Lab | Apps & Projects</title>
+
+  <meta name="description"
+        content="Yotchan Lab develops useful apps to make everyday life and hobbies more enjoyable.">
 
   <style>
     :root {
@@ -11,6 +16,7 @@
       --text: #202b3a;
       --muted: #687587;
       --accent: #2677c9;
+      --header: #17283f;
     }
 
     * {
@@ -21,14 +27,20 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", sans-serif;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans JP",
+        sans-serif;
       line-height: 1.7;
     }
 
+    /* Header */
+
     header {
-      background: #fff;
-      border-bottom: 1px solid #e5e9f0;
+      background: var(--header);
+      border-bottom: 3px solid var(--accent);
     }
 
     .header-inner {
@@ -44,24 +56,61 @@
       width: 70px;
       height: 70px;
       object-fit: contain;
+      display: block;
     }
 
     .site-name {
+      color: #fff;
       font-size: 25px;
       font-weight: 750;
       letter-spacing: .5px;
     }
 
     .site-subtitle {
+      color: #aebfd3;
       font-size: 13px;
-      color: var(--muted);
     }
+
+    /* Language Switch */
+
+    .language-switch {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid #52657d;
+      border-radius: 8px;
+      background: transparent;
+      color: #aebfd3;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Main */
 
     main {
       max-width: 1080px;
       margin: auto;
       padding: 48px 24px 80px;
     }
+
+    /* Introduction */
 
     .intro {
       margin-bottom: 48px;
@@ -70,6 +119,7 @@
     .intro h1 {
       font-size: clamp(28px, 5vw, 40px);
       margin: 0 0 12px;
+      line-height: 1.3;
     }
 
     .intro p {
@@ -77,9 +127,11 @@
       margin: 0;
     }
 
+    /* Apps */
+
     .section-title {
       font-size: 23px;
-      margin-bottom: 24px;
+      margin: 0 0 24px;
     }
 
     .app-list {
@@ -90,7 +142,7 @@
 
     .app-card {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
       gap: 32px;
       align-items: center;
       padding: 28px;
@@ -98,12 +150,20 @@
       border: 1px solid #e8edf3;
       border-radius: 20px;
       box-shadow: 0 8px 30px rgba(30, 50, 80, .05);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .app-card:hover {
+      box-shadow: 0 12px 35px rgba(30, 50, 80, .09);
+      transform: translateY(-2px);
     }
 
     .app-image {
+      display: block;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: contain;
       border-radius: 14px;
     }
 
@@ -118,12 +178,16 @@
     .app-title {
       font-size: 28px;
       margin: 6px 0 10px;
+      line-height: 1.4;
     }
 
     .app-description {
       color: var(--muted);
       margin: 0 0 22px;
+      font-size: 15px;
     }
+
+    /* Store Badges */
 
     .store-buttons {
       display: flex;
@@ -147,6 +211,14 @@
       object-fit: contain;
     }
 
+    a.store-item {
+      transition: opacity .2s;
+    }
+
+    a.store-item:hover {
+      opacity: .8;
+    }
+
     .coming-soon {
       margin-top: 7px;
       font-size: 11px;
@@ -155,43 +227,143 @@
       color: #8792a1;
     }
 
+    /* Detail Link */
+
     .app-detail {
-      display: inline-block;
-      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 22px;
+      padding: 9px 18px;
       color: var(--accent);
+      background: #eef6ff;
+      border: 1px solid #d7e9fc;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
+      transition: background .2s, transform .2s;
     }
 
     .app-detail:hover {
-      text-decoration: underline;
+      background: #dceeff;
+      transform: translateY(-2px);
     }
+
+    /* Footer */
 
     footer {
       text-align: center;
       padding: 30px 20px;
-      color: var(--muted);
-      font-size: 13px;
       border-top: 1px solid #e5e9f0;
+      background: #fff;
     }
 
+    .footer-inner {
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: #98a2b1;
+    }
+
+    /* Responsive */
+
     @media (max-width: 700px) {
+      .header-inner {
+        padding: 14px 20px;
+        gap: 12px;
+      }
+
+      .site-logo {
+        width: 54px;
+        height: 54px;
+      }
+
+      .site-name {
+        font-size: 20px;
+      }
+
+      .site-subtitle {
+        font-size: 11px;
+      }
+
+      .language-switch {
+        gap: 4px;
+      }
+
+      .lang-btn {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+
+      main {
+        padding: 32px 18px 60px;
+      }
+
+      .intro {
+        margin-bottom: 36px;
+      }
+
       .app-card {
         grid-template-columns: 1fr;
         padding: 20px;
         gap: 20px;
       }
 
-      .app-image {
-        max-height: 260px;
-      }
-
       .app-title {
         font-size: 24px;
       }
 
-      main {
-        padding-top: 32px;
+      .app-description {
+        font-size: 14px;
+      }
+
+      .store-buttons {
+        gap: 14px;
+      }
+
+      .store-badge {
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .site-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .site-name {
+        font-size: 17px;
+      }
+
+      .site-subtitle {
+        font-size: 10px;
+      }
+
+      .header-inner {
+        padding: 12px;
       }
     }
   </style>
@@ -199,38 +371,62 @@
 
 <body>
 
+  <!-- Header -->
+
   <header>
     <div class="header-inner">
+
       <img src="./graphics/logo.png"
            alt="Yotchan Lab Logo"
            class="site-logo">
 
       <div>
         <div class="site-name">Yotchan Lab</div>
-        <div class="site-subtitle">
-          Apps & Projects
-        </div>
+        <div class="site-subtitle">Apps & Projects</div>
       </div>
+
+      <div class="language-switch" aria-label="Language">
+        <button class="lang-btn active"
+                data-lang="en"
+                type="button">EN</button>
+
+        <button class="lang-btn"
+                data-lang="ja"
+                type="button">日本語</button>
+      </div>
+
     </div>
   </header>
 
+  <!-- Main -->
+
   <main>
 
+    <!-- Introduction -->
+
     <section class="intro">
-      <h1>Small Ideas, Useful Apps.</h1>
-      <p>
-        日々のちょっとしたアイデアを、使いやすいアプリに。<br>
-        Yotchan Labでは、暮らしや趣味を楽しむための
-        アプリを開発しています。
+      <h1 data-i18n="intro_title">
+        Small Ideas, Useful Apps.
+      </h1>
+
+      <p data-i18n="intro_description">
+        Turning everyday ideas into useful apps.<br>
+        Yotchan Lab creates apps that make hobbies
+        and everyday life more enjoyable.
       </p>
     </section>
 
+    <!-- Applications -->
+
     <section>
-      <h2 class="section-title">Our Apps</h2>
+      <h2 class="section-title" data-i18n="our_apps">
+        Our Apps
+      </h2>
 
       <div class="app-list">
 
         <!-- Bowling Scorer -->
+
         <article class="app-card">
 
           <img src="./graphics/bowling.jpg"
@@ -247,11 +443,13 @@
               Bowling Scorer
             </h3>
 
-            <p class="app-description">
-              ボウリングのスコアや成績を記録・管理。
-              日々のプレーを振り返りながら、
-              ボウリングをもっと楽しむためのアプリです。
+            <p class="app-description"
+               data-i18n="bowling_description">
+              Track your bowling scores and performance.
+              Review your games and enjoy bowling even more.
             </p>
+
+            <!-- Store Badges -->
 
             <div class="store-buttons">
 
@@ -261,13 +459,13 @@
                  class="store-item">
 
                 <img src="./graphics/googleplay.png"
-                     alt="Google Playで手に入れよう"
+                     alt="Get it on Google Play"
                      class="store-badge">
               </a>
 
               <div class="store-item">
                 <img src="./graphics/appstore.svg"
-                     alt="App Store"
+                     alt="Download on the App Store"
                      class="store-badge">
 
                 <span class="coming-soon">
@@ -277,21 +475,20 @@
 
             </div>
 
-            <!-- 詳細ページのURLが決まったら設定 -->
-            <!--
-            <a href="./apps/bowling/"
-               class="app-detail">
-              Learn More →
+            <!-- Detail Page -->
+
+            <a href="./applications/bowling-scorer/"
+               class="app-detail"
+               data-i18n="view_details">
+              View App Details &rarr;
             </a>
-            -->
 
           </div>
         </article>
 
         <!--
-          次のアプリは、この下に
-          <article class="app-card"> ... </article>
-          を追加するだけ。
+          Future Applications:
+          Add another article.app-card below.
         -->
 
       </div>
@@ -299,9 +496,107 @@
 
   </main>
 
+  <!-- Footer -->
+
   <footer>
-    &copy; 2026 Yotchan Lab. All rights reserved.
+    <div class="footer-inner">
+
+      <div class="footer-links">
+        <a href="./privacy-policy/">
+          Privacy Policy
+        </a>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 Yotchan Lab. All rights reserved.
+      </div>
+
+    </div>
   </footer>
+
+  <!-- Language Switching -->
+
+  <script>
+    const translations = {
+      en: {
+        intro_title: "Small Ideas, Useful Apps.",
+        intro_description:
+          "Turning everyday ideas into useful apps.<br>" +
+          "Yotchan Lab creates apps that make hobbies " +
+          "and everyday life more enjoyable.",
+
+        our_apps: "Our Apps",
+
+        bowling_description:
+          "Track your bowling scores and performance. " +
+          "Review your games and enjoy bowling even more.",
+
+        view_details: "View App Details &rarr;"
+      },
+
+      ja: {
+        intro_title: "小さなアイデアを、便利なアプリに。",
+        intro_description:
+          "日々のちょっとしたアイデアを、使いやすいアプリに。<br>" +
+          "Yotchan Labでは、暮らしや趣味を楽しむための" +
+          "アプリを開発しています。",
+
+        our_apps: "アプリ一覧",
+
+        bowling_description:
+          "ボウリングのスコアや成績を記録・管理。 " +
+          "日々のプレーを振り返りながら、" +
+          "ボウリングをもっと楽しむためのアプリです。",
+
+        view_details: "アプリの詳細を見る &rarr;"
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!translations[lang]) {
+        lang = "en";
+      }
+
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      try {
+        localStorage.setItem("yotchan-language", lang);
+      } catch (e) {
+        // Continue without saving if storage is unavailable.
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setLanguage(btn.dataset.lang);
+      });
+    });
+
+    let savedLanguage = "en";
+
+    try {
+      savedLanguage =
+        localStorage.getItem("yotchan-language") || "en";
+    } catch (e) {
+      // Use English when storage is unavailable.
+    }
+
+    setLanguage(savedLanguage);
+  </script>
 
 </body>
 </html>
