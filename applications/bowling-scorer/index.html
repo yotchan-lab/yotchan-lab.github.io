@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yotchan lab | Bowling Scorer - Score Tracking & Analysis</title>
+<meta name="description" content="Yotchan lab 公式サイト。アカウント不要・9ヶ国語対応のボウリングスコア管理＆分析アプリ「Bowling Scorer」の紹介とサポートページ。">
+<style>
+:root {
+--bg-dark: #061326;
+--bg-card: #0c213d;
+--accent-cyan: #00b4d8;
+--accent-light: #48cae4;
+--text-main: #f8fafc;
+--text-muted: #94a3b8;
+--border-color: rgba(72, 202, 228, 0.2);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+background-color: var(--bg-dark);
+color: var(--text-main);
+line-height: 1.6;
+}
+
+a {
+color: var(--accent-light);
+text-decoration: none;
+}
+
+/* Header */
+header {
+background: rgba(6, 19, 38, 0.92);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border-color);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.container {
+max-width: 1080px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+.header-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 68px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+font-weight: 700;
+font-size: 1.25rem;
+color: #fff;
+}
+
+.brand-icon {
+width: 36px;
+height: 36px;
+background: linear-gradient(135deg, #00b4d8, #0077b6);
+border-radius: 8px;
+display: grid;
+place-items: center;
+font-weight: 800;
+color: #fff;
+}
+
+.brand span {
+color: var(--accent-cyan);
+}
+
+nav {
+display: flex;
+align-items: center;
+gap: 20px;
+font-size: 0.95rem;
+}
+
+nav a {
+color: var(--text-main);
+transition: color 0.2s;
+}
+
+nav a:hover {
+color: var(--accent-light);
+}
+
+.lang-btn {
+background: transparent;
+border: 1px solid var(--accent-cyan);
+color: var(--accent-light);
+padding: 5px 12px;
+border-radius: 20px;
+cursor: pointer;
+font-size: 0.85rem;
+transition: all 0.2s;
+}
+
+.lang-btn:hover {
+background: var(--accent-cyan);
+color: #061326;
+font-weight: 600;
+}
+
+/* Hero */
+.hero {
+padding: 56px 0 64px;
+background: radial-gradient(circle at top right, rgba(0, 180, 216, 0.18), transparent 55%),
+linear-gradient(180deg, #081a33 0%, #061326 100%);
+border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+display: grid;
+grid-template-columns: 1fr 1.1fr;
+gap: 40px;
+align-items: center;
+}
+
+.badge {
+display: inline-block;
+background: rgba(0, 180, 216, 0.15);
+border: 1px solid var(--accent-cyan);
+color: var(--accent-light);
+padding: 4px 14px;
+border-radius: 999px;
+font-size: 0.85rem;
+font-weight: 600;
+margin-bottom: 16px;
+}
+
+.hero h1 {
+font-size: 2.6rem;
+line-height: 1.2;
+margin-bottom: 12px;
+letter-spacing: -0.02em;
+}
+
+.hero-sub {
+color: var(--accent-light);
+font-weight: 600;
+letter-spacing: 0.08em;
+font-size: 0.95rem;
+margin-bottom: 20px;
+}
+
+.hero p {
+color: var(--text-muted);
+font-size: 1.05rem;
+margin-bottom: 28px;
+}
+
+.store-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+}
+
+.store-btn {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 12px 22px;
+border-radius: 10px;
+font-weight: 600;
+font-size: 0.95rem;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.store-btn.primary {
+background: linear-gradient(135deg, #00b4d8, #0077b6);
+color: #fff;
+box-shadow: 0 4px 20px rgba(0, 180, 216, 0.35);
+}
+
+.store-btn.secondary {
+background: var(--bg-card);
+color: #fff;
+border: 1px solid var(--border-color);
+}
+
+.store-btn:hover {
+transform: translateY(-2px);
+}
+
+.hero-banner-wrap {
+border-radius: 16px;
+overflow: hidden;
+border: 1px solid var(--border-color);
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+background: #0c213d;
+}
+
+.hero-banner-wrap img {
+width: 100%;
+height: auto;
+display: block;
+}
+
+/* Section */
+section {
+padding: 64px 0;
+}
+
+.section-title {
+font-size: 1.75rem;
+margin-bottom: 12px;
+text-align: center;
+}
+
+.section-desc {
+color: var(--text-muted);
+text-align: center;
+max-width: 640px;
+margin: 0 auto 44px;
+}
+
+/* Features */
+.features-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 22px;
+}
+
+.card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: 14px;
+padding: 26px;
+}
+
+.card-icon {
+font-size: 1.6rem;
+margin-bottom: 12px;
+}
+
+.card h3 {
+font-size: 1.15rem;
+margin-bottom: 10px;
+color: #fff;
+}
+
+.card p {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+
+/* Info & Policy */
+.policy-box {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: 14px;
+padding: 32px;
+max-width: 820px;
+margin: 0 auto;
+}
+
+.policy-box h3 {
+color: var(--accent-light);
+margin: 22px 0 8px;
+font-size: 1.1rem;
+}
+
+.policy-box h3:first-child {
+margin-top: 0;
+}
+
+.policy-box p, .policy-box li {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+
+.policy-box ul {
+padding-left: 20px;
+margin-top: 6px;
+}
+
+/* Footer */
+footer {
+border-top: 1px solid var(--border-color);
+padding: 36px 0;
+text-align: center;
+color: var(--text-muted);
+font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+.hero-grid {
+grid-template-columns: 1fr;
+}
+.hero h1 {
+font-size: 2rem;
+}
+nav a {
+display: none;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container header-inner">
+<a href="#" class="brand">
+<div class="brand-icon">Y</div>
+<div>Yotchan <span>lab</span></div>
+</a>
+<nav>
+<a href="#features" data-i18n="nav_features">特徴</a>
+<a href="#privacy" data-i18n="nav_privacy">プライバシーポリシー</a>
+<a href="#support" data-i18n="nav_support">サポート</a>
+<button class="lang-btn" id="langToggle">English</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="badge" data-i18n="badge">iOS / Android 対応・アカウント登録不要</span>
+<h1>Bowling Scorer</h1>
+<div class="hero-sub">SCORE TRACKING & ANALYSIS</div>
+<p data-i18n="hero_desc">
+ピンタップ＆数値入力の両対応で素早く記録。1ピン残りカバー率やスプリット分析、アベレージ推移グラフでスコアアップを支える本格ボウリング管理アプリ。
+</p>
+<div class="store-buttons">
+<a href="https://play.google.com/store/apps/details?id=jp.yotchanlabo.bowlingscorer" target="_blank" rel="noopener" class="store-btn primary">
+Google Play
+</a>
+<a href="#support" class="store-btn secondary">
+App Store (Coming Soon)
+</a>
+</div>
+</div>
+<div class="hero-banner-wrap">
+<!-- お手元のバナー画像ファイル名に合わせて src を変更してください -->
+<img src="1000220362.jpg" alt="Bowling Scorer App Banner">
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<h2 class="section-title" data-i18n="feat_title">Bowling Scorer の主な機能</h2>
+<p class="section-desc" data-i18n="feat_sub">日々の練習からリーグ戦・大会まで、必要なデータだけをシンプルかつ詳細に記録・分析できます。</p>
+<div class="features-grid">
+<div class="card">
+<div class="card-icon">🎳</div>
+<h3 data-i18n="f1_t">2通りの快適スコア入力</h3>
+<p data-i18n="f1_d">倒れたピンをタップする直感入力と、テンキーによる高速数値入力をいつでも切り替え可能。複数人での記録にも対応。</p>
+</div>
+<div class="card">
+<div class="card-icon">📊</div>
+<h3 data-i18n="f2_t">詳細なピン＆スペア分析</h3>
+<p data-i18n="f2_d">単なるスペア率だけでなく、1ピン残りのカバー率、スプリットメイク率、残りピン傾向、アベレージ推移を自動集計。</p>
+</div>
+<div class="card">
+<div class="card-icon">🔒</div>
+<h3 data-i18n="f3_t">登録不要＆無料バックアップ</h3>
+<p data-i18n="f3_d">面倒な会員登録やパスワード設定は一切不要。データは端末内に安全に保存され、機種変更時のバックアップ・復元も無料です。</p>
+</div>
+<div class="card">
+<div class="card-icon">🎨</div>
+<h3 data-i18n="f4_t">4つのテーマ＆9ヶ国語対応</h3>
+<p data-i18n="f4_d">見やすさにこだわった4種類のカラーテーマと、日本語・英語を含む9言語表示に対応。スコア表の画像シェアもワンタップ。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="privacy">
+<div class="container">
+<h2 class="section-title" data-i18n="priv_title">プライバシーポリシー / Privacy Policy</h2>
+<p class="section-desc" data-i18n="priv_sub">Yotchan lab が提供するアプリケーションにおける利用者情報の取り扱いについて</p>
+<div class="policy-box">
+<h3 data-i18n="p1_t">1. スコアデータの保存について</h3>
+<p data-i18n="p1_d">「Bowling Scorer」で入力されたスコア・選手名・メモ等のデータは、ユーザーの端末内ローカルストレージに保存されます。開発者のサーバーへ自動的に送信・収集されることはありません。</p>
+
+<h3 data-i18n="p2_t">2. 広告配信および利用状況解析について</h3>
+<p data-i18n="p2_d">本アプリでは、利便性向上および無料提供の維持のため、以下の第三者サービスを利用する場合があります。これらのサービスは広告表示やクラッシュ解析のために端末識別子等の情報を取得することがあります。</p>
+<ul>
+<li>Google AdMob（広告配信）</li>
+<li>Firebase Remote Config / Analytics（設定配信・品質改善）</li>
+</ul>
+
+<h3 data-i18n="p3_t">3. お問い合わせ・サポート</h3>
+<p id="support" data-i18n="p3_d">アプリの不具合報告、ご要望、プライバシーに関するお問い合わせは、以下の窓口または各ストアページのサポート連絡先までご連絡ください。</p>
+<p style="margin-top: 10px;">Developer: <strong>Yotchan lab</strong> / Email: <a href="mailto:yotchan.lab@gmail.com">yotchan.lab@gmail.com</a></p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<p>&copy; 2026 Yotchan lab. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const i18n = {
+ja: {
+nav_features: "特徴",
+nav_privacy: "プライバシーポリシー",
+nav_support: "サポート",
+badge: "iOS / Android 対応・アカウント登録不要",
+hero_desc: "ピンタップ＆数値入力の両対応で素早く記録。1ピン残りカバー率やスプリット分析、アベレージ推移グラフでスコアアップを支える本格ボウリング管理アプリ。",
+feat_title: "Bowling Scorer の主な機能",
+feat_sub: "日々の練習からリーグ戦・大会まで、必要なデータだけをシンプルかつ詳細に記録・分析できます。",
+f1_t: "2通りの快適スコア入力",
+f1_d: "倒れたピンをタップする直感入力と、テンキーによる高速数値入力をいつでも切り替え可能。複数人での記録にも対応。",
+f2_t: "詳細なピン＆スペア分析",
+f2_d: "単なるスペア率だけでなく、1ピン残りのカバー率、スプリットメイク率、残りピン傾向、アベレージ推移を自動集計。",
+f3_t: "登録不要＆無料バックアップ",
+f3_d: "面倒な会員登録やパスワード設定は一切不要。データは端末内に安全に保存され、機種変更時のバックアップ・復元も無料です。",
+f4_t: "4つのテーマ＆9ヶ国語対応",
+f4_d: "見やすさにこだわった4種類のカラーテーマと、日本語・英語を含む9言語表示に対応。スコア表の画像シェアもワンタップ。",
+priv_title: "プライバシーポリシー / Privacy Policy",
+priv_sub: "Yotchan lab が提供するアプリケーションにおける利用者情報の取り扱いについて",
+p1_t: "1. スコアデータの保存について",
+p1_d: "「Bowling Scorer」で入力されたスコア・選手名・メモ等のデータは、ユーザーの端末内ローカルストレージに保存されます。開発者のサーバーへ自動的に送信・収集されることはありません。",
+p2_t: "2. 広告配信および利用状況解析について",
+p2_d: "本アプリでは、利便性向上および無料提供の維持のため、以下の第三者サービスを利用する場合があります。これらのサービスは広告表示やクラッシュ解析のために端末識別子等の情報を取得することがあります。",
+p3_t: "3. お問い合わせ・サポート",
+p3_d: "アプリの不具合報告、ご要望、プライバシーに関するお問い合わせは、以下の窓口または各ストアページのサポート連絡先までご連絡ください。"
+},
+en: {
+nav_features: "Features",
+nav_privacy: "Privacy Policy",
+nav_support: "Support",
+badge: "For iOS & Android · No Sign-Up Required",
+hero_desc: "Fast score entry with both pin-tap and keypad modes. Track single-pin conversion rates, split stats, and average trends to improve your bowling game.",
+feat_title: "Key Features of Bowling Scorer",
+feat_sub: "From casual practice to league nights, record and analyze your bowling stats cleanly and effortlessly.",
+f1_t: "Dual Score Entry Modes",
+f1_d: "Switch seamlessly between visual pin-tapping and quick numeric keypad input. Supports multi-bowler game tracking.",
+f2_t: "Pin & Spare Analytics",
+f2_d: "Automatically tracks single-pin spare conversion rates, split conversions, pin-leave patterns, and score progression charts.",
+f3_t: "No Account & Free Backup",
+f3_d: "Zero registration or passwords needed. All scores stay safely on your device with free backup and restore across devices.",
+f4_t: "4 Themes & 9 Languages",
+f4_d: "Customize your look with 4 clean themes, 9 supported languages, and one-tap score sheet image sharing.",
+priv_title: "Privacy Policy",
+priv_sub: "How Yotchan lab handles user information in our mobile applications",
+p1_t: "1. Local Storage of Score Data",
+p1_d: "Scores, bowler names, and notes entered in Bowling Scorer are stored locally on your device and are never automatically transmitted to developer servers.",
+p2_t: "2. Advertising & Diagnostics",
+p2_d: "To keep the app free and reliable, we may use third-party services (Google AdMob and Firebase Remote Config) that process device identifiers in accordance with Google's Privacy Policy.",
+p3_t: "3. Contact & Support",
+p3_d: "For bug reports, feature requests, or privacy inquiries, please contact us via email or through our App Store / Google Play support links."
+}
+};
+
+let currentLang = "ja";
+const toggleBtn = document.getElementById("langToggle");
+
+toggleBtn.addEventListener("click", () => {
+currentLang = currentLang === "ja" ? "en" : "ja";
+document.documentElement.lang = currentLang;
+toggleBtn.textContent = currentLang === "ja" ? "English" : "日本語";
+document.querySelectorAll("[data-i18n]").forEach(el => {
+const key = el.getAttribute("data-i18n");
+if (i18n[currentLang][key]) {
+el.textContent = i18n[currentLang][key];
+}
+});
+});
+</script>
+</body>
+</html>
