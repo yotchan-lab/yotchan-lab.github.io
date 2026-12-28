@@ -1,12 +1,12 @@
 [
   {
-    "id": "release_36a",
+    "id": "release_38a",
     "enabled": true,
     "ui": "dialog",
     "mode": "persistent",
     "platforms": ["android", "ios"],
     "targetVersions": [],
-    "maxVersionCode": 35,
+    "maxVersionCode": 36,
     "cooldownHours": 24,
     "title": {
       "ja": "Ver3.0.0をリリース",
@@ -32,14 +32,14 @@
     }
   },
   {
-    "id": "release_36",
+    "id": "release_38",
     "enabled": true,
     "ui": "dialog",
     "mode": "once",
     "platforms": ["android", "ios"],
-    "targetVersions": [36],
-    "maxVersionCode": 36,
-    "cooldownHours": 0,
+    "targetVersions": [37,38],
+    "maxVersionCode": 38,
+    "cooldownHours": 24,
     "title": {
       "ja": "Ver3.0.0をリリース",
       "en": "Version 3.0.0 Released",
