@@ -1,1 +1,66 @@
-
+[
+  {
+    "id": "release_35",
+    "enabled": true,
+    "ui": "dialog",
+    "mode": "persistent",
+    "platforms": ["android", "ios"],
+    "targetVersions": [],
+    "maxVersionCode": 35,
+    "cooldownHours": 24,
+    "title": {
+      "ja": "Ver3.0.0をリリース",
+      "en": "Version 3.0.0 Released",
+      "ko": "Ver3.0.0 출시",
+      "zh-TW": "Ver3.0.0 正式推出",
+      "zh-HK": "Ver3.0.0 正式推出",
+      "fr": "Version 3.0.0 disponible",
+      "de": "Version 3.0.0 veröffentlicht",
+      "es": "Versión 3.0.0 publicada",
+      "pt": "Versão 3.0.0 lançada"
+    },
+    "body": {
+      "ja": "Ver3.0.0をリリースしました。\nアップデートをお願いします。",
+      "en": "Version 3.0.0 has been released.\nPlease update to the latest version.",
+      "ko": "Ver3.0.0이 출시되었습니다.\n최신 버전으로 업데이트해 주세요.",
+      "zh-TW": "Ver3.0.0 已正式推出。\n請更新至最新版本。",
+      "zh-HK": "Ver3.0.0 已正式推出。\n請更新至最新版本。",
+      "fr": "La version 3.0.0 est disponible.\nVeuillez mettre à jour l'application.",
+      "de": "Version 3.0.0 wurde veröffentlicht.\nBitte aktualisieren Sie die App auf die neueste Version.",
+      "es": "Se ha publicado la versión 3.0.0.\nPor favor, actualiza la aplicación a la última versión.",
+      "pt": "A versão 3.0.0 foi lançada.\nPor favor, atualize a aplicação para a versão mais recente."
+    }
+  },
+  {
+    "id": "release_36",
+    "enabled": true,
+    "ui": "dialog",
+    "mode": "once",
+    "platforms": ["android", "ios"],
+    "targetVersions": [36],
+    "maxVersionCode": 36,
+    "cooldownHours": 0,
+    "title": {
+      "ja": "Ver3.0.0をリリース",
+      "en": "Version 3.0.0 Released",
+      "ko": "Ver3.0.0 출시",
+      "zh-TW": "Ver3.0.0 正式推出",
+      "zh-HK": "Ver3.0.0 正式推出",
+      "fr": "Version 3.0.0 disponible",
+      "de": "Version 3.0.0 veröffentlicht",
+      "es": "Versión 3.0.0 publicada",
+      "pt": "Versão 3.0.0 lançada"
+    },
+    "body": {
+      "ja": "Ver3.0.0をリリースしました。\n各所大幅リニューアルしました。\n不具合がありましたら、開発者までご連絡をお願いします。",
+      "en": "Version 3.0.0 has been released.\nMajor improvements and redesigns have been made throughout the app.\nIf you encounter any issues, please contact the developer.",
+      "ko": "Ver3.0.0이 출시되었습니다.\n앱 전반에 걸쳐 대폭 개선 및 개편되었습니다.\n문제가 발생하면 개발자에게 연락해 주세요.",
+      "zh-TW": "Ver3.0.0 已正式推出。\n應用程式多處進行了大幅改版。\n如果發現任何問題，請聯絡開發者。",
+      "zh-HK": "Ver3.0.0 已正式推出。\n應用程式多處進行了大幅改版。\n如果發現任何問題，請聯絡開發者。",
+      "fr": "La version 3.0.0 est disponible.\nL'application a été largement repensée et améliorée.\nSi vous rencontrez des problèmes, veuillez contacter le développeur.",
+      "de": "Version 3.0.0 wurde veröffentlicht.\nDie App wurde in vielen Bereichen umfassend überarbeitet.\nFalls Probleme auftreten, wenden Sie sich bitte an den Entwickler.",
+      "es": "Se ha publicado la versión 3.0.0.\nSe han realizado importantes mejoras y renovaciones en toda la aplicación.\nSi encuentras algún problema, ponte en contacto con el desarrollador.",
+      "pt": "A versão 3.0.0 foi lançada.\nA aplicação foi significativamente renovada e melhorada em várias áreas.\nSe encontrar algum problema, entre em contacto com o programador."
+    }
+  }
+]
