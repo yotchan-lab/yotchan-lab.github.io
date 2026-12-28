@@ -303,7 +303,38 @@ font-size: 0.9rem;
 font-weight: 700;
 font-size: 1rem;
 }
+.store-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
 
+.store-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.store-badge {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.coming-soon {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #888;
+}
+  
 footer {
 border-top: 1px solid var(--border-color);
 padding: 32px 0;
@@ -354,13 +385,25 @@ display: none;
 Fast score entry with pin-tap and keypad input. Track single-pin spare conversion, split stats, and average trends to improve your game.
 </p>
 <div class="store-buttons">
-<a href="https://play.google.com/store/apps/details?id=jp.yotchanlabo.bowlingscorer" target="_blank" rel="noopener" class="store-btn primary">
-Google Play
-</a>
-<a href="#support" class="store-btn secondary" data-i18n="cta_support">
-App Support
-</a>
-</div>
+
+  <a href="https://play.google.com/store/apps/details?id=jp.yotchanlabo.bowlingscorer"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="store-item">
+
+    <img src="../../graphics/googleplay.png"
+         alt="Get it on Google Play"
+         class="store-badge">
+  </a>
+
+  <div class="store-item">
+    <img src="../../graphics/appstore.svg"
+         alt="Download on the App Store"
+         class="store-badge">
+
+    <span class="coming-soon">Coming Soon</span>
+  </div>
+
 </div>
 <div class="hero-banner-wrap">
 <img src="../../graphics/bowling.jpg" alt="Bowling Scorer App Banner">
