@@ -1,16 +1,307 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-    <meta charset="utf-8">
-    <title>Yotchan Lab</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yotchan Lab | Apps & Projects</title>
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --text: #202b3a;
+      --muted: #687587;
+      --accent: #2677c9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e9f0;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+
+    .site-name {
+      font-size: 25px;
+      font-weight: 750;
+      letter-spacing: .5px;
+    }
+
+    .site-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 48px 24px 80px;
+    }
+
+    .intro {
+      margin-bottom: 48px;
+    }
+
+    .intro h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 0 0 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 23px;
+      margin-bottom: 24px;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .app-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #e8edf3;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(30, 50, 80, .05);
+    }
+
+    .app-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .app-category {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .app-title {
+      font-size: 28px;
+      margin: 6px 0 10px;
+    }
+
+    .app-description {
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    .store-buttons {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .store-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .store-badge {
+      display: block;
+      height: 48px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .coming-soon {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .8px;
+      color: #8792a1;
+    }
+
+    .app-detail {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .app-detail:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid #e5e9f0;
+    }
+
+    @media (max-width: 700px) {
+      .app-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .app-image {
+        max-height: 260px;
+      }
+
+      .app-title {
+        font-size: 24px;
+      }
+
+      main {
+        padding-top: 32px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Yotchan Lab</h1>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/">Privacy Policy</a></p>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/privacy_jp.html">プライバシーポリシー</a></p>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/privacy_ko.html">개인정보 처리방침</a></p>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/privacy_zh-Hans.html">隐私政策</a></p>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/privacy_zh-TW.html">隱私權政策</a></p>
-    <p><a href="https://yotchan-lab.github.io/privacy-policy/privacy_zh-HK.html">私隱政策</a></p>
+
+  <header>
+    <div class="header-inner">
+      <img src="./graphics/logo.png"
+           alt="Yotchan Lab Logo"
+           class="site-logo">
+
+      <div>
+        <div class="site-name">Yotchan Lab</div>
+        <div class="site-subtitle">
+          Apps & Projects
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h1>Small Ideas, Useful Apps.</h1>
+      <p>
+        日々のちょっとしたアイデアを、使いやすいアプリに。<br>
+        Yotchan Labでは、暮らしや趣味を楽しむための
+        アプリを開発しています。
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Our Apps</h2>
+
+      <div class="app-list">
+
+        <!-- Bowling Scorer -->
+        <article class="app-card">
+
+          <img src="./graphics/bowling.jpg"
+               alt="Bowling Scorer"
+               class="app-image">
+
+          <div class="app-content">
+
+            <span class="app-category">
+              Sports / Bowling
+            </span>
+
+            <h3 class="app-title">
+              Bowling Scorer
+            </h3>
+
+            <p class="app-description">
+              ボウリングのスコアや成績を記録・管理。
+              日々のプレーを振り返りながら、
+              ボウリングをもっと楽しむためのアプリです。
+            </p>
+
+            <div class="store-buttons">
+
+              <a href="https://play.google.com/store/apps/details?id=jp.yotchanlabo.bowlingscorer"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="store-item">
+
+                <img src="./graphics/googleplay.png"
+                     alt="Google Playで手に入れよう"
+                     class="store-badge">
+              </a>
+
+              <div class="store-item">
+                <img src="./graphics/appstore.svg"
+                     alt="App Store"
+                     class="store-badge">
+
+                <span class="coming-soon">
+                  Coming Soon
+                </span>
+              </div>
+
+            </div>
+
+            <!-- 詳細ページのURLが決まったら設定 -->
+            <!--
+            <a href="./apps/bowling/"
+               class="app-detail">
+              Learn More →
+            </a>
+            -->
+
+          </div>
+        </article>
+
+        <!--
+          次のアプリは、この下に
+          <article class="app-card"> ... </article>
+          を追加するだけ。
+        -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Yotchan Lab. All rights reserved.
+  </footer>
+
 </body>
 </html>
