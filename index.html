@@ -472,46 +472,64 @@
   <!-- Language Switching -->
 
   <script>
-    const translations = {
-      en: {
-        intro_title: "Small Ideas, Useful Apps.",
+const translations = {
+  en: {
+    intro_title: "Small Ideas, Useful Apps.",
+    intro_description:
+      "Turning everyday ideas into useful apps.<br>" +
+      "Yotchan Lab creates apps that make hobbies " +
+      "and everyday life more enjoyable.",
+    our_apps: "Our Apps",
+    bowling_description:
+      "Track your bowling scores and performance. " +
+      "Review your games and enjoy bowling even more.",
+    view_details: "View App Details &rarr;",
+    privacy_policy: "Privacy Policy"
+  },
 
-        intro_description:
-          "Turning everyday ideas into useful apps.<br>" +
-          "Yotchan Lab creates apps that make hobbies " +
-          "and everyday life more enjoyable.",
+  ja: {
+    intro_title: "小さなアイデアを、便利なアプリに。",
+    intro_description:
+      "日々のちょっとしたアイデアを、使いやすいアプリに。<br>" +
+      "Yotchan Labでは、暮らしや趣味を楽しむための" +
+      "アプリを開発しています。",
+    our_apps: "アプリ一覧",
+    bowling_description:
+      "ボウリングのスコアや成績を記録・管理。" +
+      "日々のプレーを振り返りながら、" +
+      "ボウリングをもっと楽しむためのアプリです。",
+    view_details: "アプリの詳細を見る &rarr;",
+    privacy_policy: "プライバシーポリシー"
+  }
+};
 
-        our_apps: "Our Apps",
+let currentLang = "en";
 
-        bowling_description:
-          "Track your bowling scores and performance. " +
-          "Review your games and enjoy bowling even more.",
+const toggleBtn = document.getElementById("langToggle");
 
-        view_details: "View App Details &rarr;",
+function setLanguage(lang) {
+  currentLang = lang;
 
-        privacy_policy: "Privacy Policy"
-      },
+  document.documentElement.lang = currentLang;
 
-      ja: {
-        intro_title: "小さなアイデアを、便利なアプリに。",
+  toggleBtn.textContent =
+    currentLang === "en" ? "日本語" : "English";
 
-        intro_description:
-          "日々のちょっとしたアイデアを、使いやすいアプリに。<br>" +
-          "Yotchan Labでは、暮らしや趣味を楽しむための" +
-          "アプリを開発しています。",
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
 
-        our_apps: "アプリ一覧",
+    if (translations[currentLang][key]) {
+      el.innerHTML = translations[currentLang][key];
+    }
+  });
+}
 
-        bowling_description:
-          "ボウリングのスコアや成績を記録・管理。 " +
-          "日々のプレーを振り返りながら、" +
-          "ボウリングをもっと楽しむためのアプリです。",
+toggleBtn.addEventListener("click", () => {
+  setLanguage(currentLang === "en" ? "ja" : "en");
+});
 
-        view_details: "アプリの詳細を見る &rarr;",
-
-        privacy_policy: "プライバシーポリシー"
-      }
-    };
+setLanguage("en");
+</script>
 
     let currentLang = "en";
 
