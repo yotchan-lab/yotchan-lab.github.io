@@ -46,17 +46,18 @@
     .header-inner {
       max-width: 1080px;
       margin: auto;
-      padding: 18px 24px;
+      padding: 12px 24px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .site-logo {
-      width: 70px;
-      height: 70px;
-      object-fit: contain;
       display: block;
+      width: 200px;
+      height: auto;
+      object-fit: contain;
     }
 
     .site-name {
@@ -80,20 +81,20 @@
     }
 
     .lang-btn {
-      padding: 6px 12px;
-      border: 1px solid #52657d;
-      border-radius: 8px;
+      margin-left: auto;
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
       background: transparent;
-      color: #aebfd3;
-      font-size: 12px;
+      color: #fff;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .2s;
+      white-space: nowrap;
     }
-
+    
     .lang-btn:hover {
-      color: #fff;
-      border-color: #fff;
+      background: var(--accent);
     }
 
     .lang-btn.active {
@@ -350,8 +351,7 @@
 
     @media (max-width: 380px) {
       .site-logo {
-        width: 44px;
-        height: 44px;
+        width: 130px;
       }
 
       .site-name {
@@ -374,29 +374,22 @@
   <!-- Header -->
 
   <header>
-    <div class="header-inner">
+  <div class="header-inner">
 
+    <a href="./" class="brand">
       <img src="./graphics/logo.png"
-           alt="Yotchan Lab Logo"
+           alt="Yotchan Lab"
            class="site-logo">
+    </a>
 
-      <div>
-        <div class="site-name">Yotchan Lab</div>
-        <div class="site-subtitle">Apps & Projects</div>
-      </div>
+    <button class="lang-btn"
+            id="langToggle"
+            type="button">
+      日本語
+    </button>
 
-      <div class="language-switch" aria-label="Language">
-        <button class="lang-btn active"
-                data-lang="en"
-                type="button">EN</button>
-
-        <button class="lang-btn"
-                data-lang="ja"
-                type="button">日本語</button>
-      </div>
-
-    </div>
-  </header>
+  </div>
+</header>
 
   <!-- Main -->
 
