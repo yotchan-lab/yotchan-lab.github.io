@@ -90,6 +90,12 @@
       background: var(--accent);
     }
 
+    .lang-btn:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #69b7ff;
+      outline-offset: 3px;
+    }
+
     /* Main */
 
     main {
@@ -341,7 +347,8 @@
 
       <button class="lang-btn"
               id="langToggle"
-              type="button">
+              type="button"
+              aria-label="Switch language">
         日本語
       </button>
 
@@ -355,6 +362,7 @@
     <!-- Introduction -->
 
     <section class="intro">
+
       <h1 data-i18n="intro_title">
         Small Ideas, Useful Apps.
       </h1>
@@ -364,11 +372,13 @@
         Yotchan Lab creates apps that make hobbies
         and everyday life more enjoyable.
       </p>
+
     </section>
 
     <!-- Applications -->
 
     <section>
+
       <h2 class="section-title" data-i18n="our_apps">
         Our Apps
       </h2>
@@ -413,18 +423,22 @@
                 <img src="./graphics/googleplay.png"
                      alt="Get it on Google Play"
                      class="store-badge">
+
               </a>
 
               <!-- App Store -->
 
               <div class="store-item">
+
                 <img src="./graphics/appstore.svg"
                      alt="Download on the App Store"
                      class="store-badge">
 
-                <span class="coming-soon">
+                <span class="coming-soon"
+                      data-i18n="coming_soon">
                   Coming Soon
                 </span>
+
               </div>
 
             </div>
@@ -438,6 +452,7 @@
             </a>
 
           </div>
+
         </article>
 
         <!--
@@ -446,6 +461,7 @@
         -->
 
       </div>
+
     </section>
 
   </main>
@@ -453,13 +469,16 @@
   <!-- Footer -->
 
   <footer>
+
     <div class="footer-inner">
 
       <div class="footer-links">
+
         <a href="./privacy-policy/"
            data-i18n="privacy_policy">
           Privacy Policy
         </a>
+
       </div>
 
       <div class="copyright">
@@ -467,69 +486,68 @@
       </div>
 
     </div>
+
   </footer>
 
   <!-- Language Switching -->
 
   <script>
-const translations = {
-  en: {
-    intro_title: "Small Ideas, Useful Apps.",
-    intro_description:
-      "Turning everyday ideas into useful apps.<br>" +
-      "Yotchan Lab creates apps that make hobbies " +
-      "and everyday life more enjoyable.",
-    our_apps: "Our Apps",
-    bowling_description:
-      "Track your bowling scores and performance. " +
-      "Review your games and enjoy bowling even more.",
-    view_details: "View App Details &rarr;",
-    privacy_policy: "Privacy Policy"
-  },
+    const translations = {
 
-  ja: {
-    intro_title: "小さなアイデアを、便利なアプリに。",
-    intro_description:
-      "日々のちょっとしたアイデアを、使いやすいアプリに。<br>" +
-      "Yotchan Labでは、暮らしや趣味を楽しむための" +
-      "アプリを開発しています。",
-    our_apps: "アプリ一覧",
-    bowling_description:
-      "ボウリングのスコアや成績を記録・管理。" +
-      "日々のプレーを振り返りながら、" +
-      "ボウリングをもっと楽しむためのアプリです。",
-    view_details: "アプリの詳細を見る &rarr;",
-    privacy_policy: "プライバシーポリシー"
-  }
-};
+      en: {
+        intro_title:
+          "Small Ideas, Useful Apps.",
 
-let currentLang = "en";
+        intro_description:
+          "Turning everyday ideas into useful apps.<br>" +
+          "Yotchan Lab creates apps that make hobbies " +
+          "and everyday life more enjoyable.",
 
-const toggleBtn = document.getElementById("langToggle");
+        our_apps:
+          "Our Apps",
 
-function setLanguage(lang) {
-  currentLang = lang;
+        bowling_description:
+          "Track your bowling scores and performance. " +
+          "Review your games and enjoy bowling even more.",
 
-  document.documentElement.lang = currentLang;
+        view_details:
+          "View App Details &rarr;",
 
-  toggleBtn.textContent =
-    currentLang === "en" ? "日本語" : "English";
+        privacy_policy:
+          "Privacy Policy",
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
+        coming_soon:
+          "Coming Soon"
+      },
 
-    if (translations[currentLang][key]) {
-      el.innerHTML = translations[currentLang][key];
-    }
-  });
-}
+      ja: {
+        intro_title:
+          "小さなアイデアを、便利なアプリに。",
 
-toggleBtn.addEventListener("click", () => {
-  setLanguage(currentLang === "en" ? "ja" : "en");
-});
+        intro_description:
+          "日々のちょっとしたアイデアを、使いやすいアプリに。<br>" +
+          "Yotchan Labでは、暮らしや趣味を楽しむための" +
+          "アプリを開発しています。",
 
-setLanguage("en");
-</script>
+        our_apps:
+          "アプリ一覧",
+
+        bowling_description:
+          "ボウリングのスコアや成績を記録・管理。" +
+          "日々のプレーを振り返りながら、" +
+          "ボウリングをもっと楽しむためのアプリです。",
+
+        view_details:
+          "アプリの詳細を見る &rarr;",
+
+        privacy_policy:
+          "プライバシーポリシー",
+
+        coming_soon:
+          "近日公開"
+      }
+
+    };
 
     let currentLang = "en";
 
@@ -537,44 +555,70 @@ setLanguage("en");
 
     function setLanguage(lang) {
 
+      // Validate language
       currentLang = translations[lang] ? lang : "en";
 
+      // Update HTML language
       document.documentElement.lang = currentLang;
 
+      // Update toggle button
       toggleBtn.textContent =
         currentLang === "en" ? "日本語" : "English";
 
+      toggleBtn.setAttribute(
+        "aria-label",
+        currentLang === "en"
+          ? "Switch to Japanese"
+          : "英語に切り替える"
+      );
+
+      // Translate elements
       document.querySelectorAll("[data-i18n]").forEach(el => {
 
         const key = el.dataset.i18n;
 
-        if (translations[currentLang][key]) {
+        if (Object.prototype.hasOwnProperty.call(
+          translations[currentLang], key
+        )) {
           el.innerHTML = translations[currentLang][key];
         }
 
       });
 
+      // Save selected language
       try {
-        localStorage.setItem("yotchan-language", currentLang);
+        localStorage.setItem(
+          "yotchan-language",
+          currentLang
+        );
       } catch (e) {
-        // Continue without saving if storage is unavailable.
+        // Continue without saving
       }
+
     }
 
+    // Language toggle
     toggleBtn.addEventListener("click", () => {
-      setLanguage(currentLang === "en" ? "ja" : "en");
+
+      setLanguage(
+        currentLang === "en" ? "ja" : "en"
+      );
+
     });
 
+    // Restore saved language
     let savedLanguage = "en";
 
     try {
       savedLanguage =
         localStorage.getItem("yotchan-language") || "en";
     } catch (e) {
-      // Use English when storage is unavailable.
+      // Default to English
     }
 
+    // Initialize
     setLanguage(savedLanguage);
+
   </script>
 
 </body>
